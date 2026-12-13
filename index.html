@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vishwa Guru Basavanna — Portfolio & Legacy</title>
+
+  <!-- Google Fonts for English & Kannada -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Noto+Sans+Kannada:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #9a3412;      /* Deep terracotta / saffron */
+      --primary-dark: #431407; /* Rich dark maroon-brown */
+      --accent: #d97706;       /* Warm amber gold */
+      --bg: #fdfaf5;           /* Warm ivory parchment */
+      --surface: #ffffff;
+      --surface-soft: #fff7ed;
+      --text: #292524;
+      --muted: #57534e;
+      --border: #fed7aa;
+      --shadow: 0 10px 25px rgba(67, 20, 7, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .kannada {
+      font-family: 'Noto Sans Kannada', sans-serif;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(67, 20, 7, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--accent);
+      padding: 0.75rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .nav-brand {
+      color: #fde68a;
+      font-family: 'Lora', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #fef3c7;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #fbbf24;
+    }
+
+    /* Hero Portfolio Header */
+    header.hero {
+      background: linear-gradient(135deg, #431407 0%, #7c2d12 55%, #b45309 100%);
+      color: #fff;
+      padding: 4rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      border-radius: 20px;
+      padding: 10px;
+      background: linear-gradient(145deg, #fbbf24, #9a3412);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 14px;
+      display: block;
+      background: #291509;
+    }
+
+    .photo-caption-badge {
+      margin-top: 0.6rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #fef3c7;
+      font-weight: 500;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid #fbbf24;
+      color: #fde68a;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-kannada-title {
+      font-size: 1.35rem;
+      color: #fde68a;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .hero-content p {
+      color: #ffedd5;
+      max-width: 620px;
+      margin-bottom: 1.5rem;
+      font-size: 1.02rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #fef3c7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: #fbbf24;
+      color: #431407;
+    }
+
+    .btn-outline {
+      border: 1.5px solid #fde68a;
+      color: #fef3c7;
+    }
+
+    /* Main Content Sections */
+    main {
+      max-width: 1050px;
+      margin: 2.5rem auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    section h2 {
+      font-family: 'Lora', serif;
+      color: var(--primary-dark);
+      font-size: 1.75rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    section p {
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    /* Split Content with Photo */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .feature-photo {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .feature-photo img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-photo img:hover {
+      transform: scale(1.03);
+    }
+
+    .feature-photo figcaption {
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+      background: var(--surface-soft);
+    }
+
+    /* Cards */
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 1.35rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(154, 52, 18, 0.1);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      margin-bottom: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* Quotes / Vachanas */
+    .quote {
+      background: linear-gradient(to right, #fffbeb, #fff7ed);
+      border-left: 5px solid var(--accent);
+      border-radius: 0 14px 14px 0;
+      padding: 1.5rem 1.75rem;
+      margin: 1.25rem 0;
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+      line-height: 1.9;
+    }
+
+    /* Photo Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .gallery-item {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(67, 20, 7, 0.14);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-item figcaption {
+      padding: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 820px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 12px;
+      border: 2px solid #fbbf24;
+    }
+
+    .lightbox-caption {
+      color: #fef3c7;
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: #ffedd5;
+      text-align: center;
+      padding: 2.5rem 1.25rem;
+      border-top: 4px solid var(--accent);
+      margin-top: 3rem;
+    }
+
+    footer h2 {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      color: #fde68a;
+      margin-bottom: 0.4rem;
+    }
+
+    footer p {
+      font-size: 0.92rem;
+      margin-bottom: 0.3rem;
+      color: #fed7aa;
+    }
+
+    /* Responsive */
+    @media (max-width: 800px) {
+      .hero-inner,
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-photo-frame {
+        max-width: 280px;
+        margin: 0 auto;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-meta,
+      .hero-actions {
+        justify-content: center;
+      }
+
+      section {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-container">
+    <a href="#top" class="nav-brand">Basavanna Portfolio</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#life">Early Life</a></li>
+      <li><a href="#teachings">Teachings</a></li>
+      <li><a href="#mantapa">Anubhava Mantapa</a></li>
+      <li><a href="#vachana">Vachanas</a></li>
+      <li><a href="#gallery">Photos</a></li>
+      <li><a href="#kannada">ಕನ್ನಡ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero Portfolio Section -->
+<header id="top" class="hero">
+  <div class="hero-inner">
+    <div class="hero-photo-frame">
+      <!-- To use your own local photo, replace src with your file name, e.g., src="basavanna.jpg" -->
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Statue_Basaveshwara_in_Pune.jpg"
+        alt="Statue of Vishwa Guru Basavanna"
+        onerror="handleImgError(this, 'Vishwa Guru Basavanna')"
+      >
+      <div class="photo-caption-badge">Jagajyoti Basaveshwara</div>
+    </div>
+
+    <div class="hero-content">
+      <span class="hero-badge">12th-Century Philosopher • Social Reformer • Statesman</span>
+      <h1>Vishwa Guru Basavanna</h1>
+      <div class="hero-kannada-title kannada">ಜಗಜ್ಯೋತಿ ಬಸವಣ್ಣ</div>
+      <p>
+        A visionary Kannada poet, spiritual leader, and pioneer of social democracy
+        who championed human equality, dignity of labour (<em>Kayaka</em>), and selfless
+        service (<em>Dasoha</em>) in 12th-century Karnataka.
+      </p>
+
+      <div class="hero-meta">
+        <span class="meta-pill">Birthplace: Basavana Bagewadi</span>
+        <span class="meta-pill">Education: Kudalasangama</span>
+        <span class="meta-pill">Movement: Kalyana (Basavakalyan)</span>
+        <span class="meta-pill">Ankita: Kudalasangamadeva</span>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#teachings" class="btn btn-primary">Explore Philosophy</a>
+        <a href="#vachana" class="btn btn-outline">Read Vachanas</a>
+        <a href="#gallery" class="btn btn-outline">Photo Gallery</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. About Basavanna -->
+  <section id="about">
+    <h2>1. Profile &amp; Introduction</h2>
+    <p>
+      Basavanna (also revered as <strong>Basaveshwara</strong>, <strong>Bhakti Bhandari Basavanna</strong>,
+      and <strong>Vishwa Guru</strong>) was a 12th-century Indian philosopher, statesman, Kannada poet,
+      and social reformer in Karnataka.
+    </p>
+    <p>
+      During the rule of the Kalachuri king Bijjala II at Kalyana, Basavanna served as a senior
+      minister and treasurer while leading the Sharana movement—an inclusive spiritual and social
+      awakening centered on equality, compassion, and rational thought.
+    </p>
+  </section>
+
+  <!-- 2. Early Life & Background -->
+  <section id="life">
+    <h2>2. Early Life &amp; Kudalasangama</h2>
+    <div class="split-grid">
+      <div>
+        <p>
+          According to tradition, Basavanna was born in <strong>Basavana Bagewadi</strong>
+          (in present-day Vijayapura district, Karnataka) to Madarasa and Madalambike.
+          From an early age, he questioned rigid social hierarchies and empty rituals.
+        </p>
+        <p>
+          He spent his formative years at <strong>Kudalasangama</strong>, at the sacred confluence
+          of the Krishna and Malaprabha rivers, where he pursued deep spiritual study, devotion,
+          and philosophical inquiry under his guru Jataveda Muni (Ishanya Guru).
+        </p>
+      </div>
+      <figure class="feature-photo">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/7/79/Kudalasangama_temple.jpg"
+          alt="Kudalasangama Temple, Bagalkot District, Karnataka"
+          onclick="openLightbox(this)"
+          onerror="handleImgError(this, 'Kudalasangama Temple')"
+        >
+        <figcaption>Kudalasangama Temple — sacred place of Basavanna's learning and Samadhi</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. Core Teachings & Philosophy -->
+  <section id="teachings">
+    <h2>3. Core Teachings &amp; Philosophy</h2>
+
+    <p>
+      <b>Kayaka:</b> Every honest occupation is sacred.
+      Work is a form of worship.
+    </p>
+
+    <div class="card-container">
+      <div class="card">
+        <h3>Kayaka</h3>
+        <p>Every honest occupation is sacred. Work performed with sincerity is a form of worship.</p>
+      </div>
+
+      <div class="card">
+        <h3>Dasoha</h3>
+        <p>Share your earnings and resources with others. Help the needy and serve society.</p>
+      </div>
+
+      <div class="card">
+        <h3>Equality</h3>
+        <p>All human beings are equal. Nobody should be discriminated against because of caste or status.</p>
+      </div>
+
+      <div class="card">
+        <h3>Humanity</h3>
+        <p>Love, kindness, truth and compassion are important values for a good society.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Anubhava Mantapa -->
+  <section id="mantapa">
+    <h2>4. Anubhava Mantapa</h2>
+
+    <div class="split-grid">
+      <div>
+        <p>
+          Anubhava Mantapa was an important spiritual and
+          discussion institution associated with Basavanna
+          at Kalyana (present-day Basavakalyan).
+        </p>
+
+        <p>
+          People from different communities, occupations
+          and backgrounds participated in discussions about
+          spirituality, equality, social justice and human values.
+        </p>
+
+        <p>
+          Allama Prabhu, Akka Mahadevi and many other
+          Sharanas were associated with this movement.
+        </p>
+      </div>
+
+      <figure class="feature-photo">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Basava_Gaint_Statue_108_feet%2C_Basava_Kalyana.JPG"
+          alt="108-feet Basava Statue at Basavakalyan, Karnataka"
+          onclick="openLightbox(this)"
+          onerror="handleImgError(this, '108-ft Statue, Basavakalyan')"
+        >
+        <figcaption>108-feet Basava Statue at Basavakalyan (ancient Kalyana)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5. Vachana Literature -->
+  <section id="vachana">
+    <h2>5. Vachana Literature</h2>
+
+    <p>
+      Basavanna composed many Vachanas in simple Kannada.
+      His Vachanas explained devotion, truth, equality,
+      honest work and social responsibility.
+    </p>
+
+    <div class="quote kannada">
+      ಕಳಬೇಡ, ಕೊಲಬೇಡ, ಹುಸಿಯ ನುಡಿಯಲು ಬೇಡ,
+      ಮುನಿಯಬೇಡ, ಅನ್ಯರಿಗೆ ಅಸಹ್ಯಪಡಬೇಡ,
+      ತನ್ನ ಬಣ್ಣಿಸಬೇಡ, ಇದಿರ ಹಳಿಯಲು ಬೇಡ.
+      ಇದೇ ಅಂತರಂಗ ಶುದ್ಧಿ, ಇದೇ ಬಹಿರಂಗ ಶುದ್ಧಿ.
+      <br><br>
+      — ಬಸವಣ್ಣ
+    </div>
+
+    <div class="quote kannada">
+      ಉಳ್ಳವರು ಶಿವಾಲಯ ಮಾಡುವರು,
+      ನಾನೇನು ಮಾಡಲಿ ಬಡವನಯ್ಯ?
+      ಎನ್ನ ಕಾಲೇ ಕಂಬ, ದೇಹವೇ ದೇಗುಲ,
+      ಶಿರವೇ ಹೊನ್ನ ಕಳಸವಯ್ಯ.
+      <br><br>
+      — ಬಸವಣ್ಣ
+    </div>
+
+    <p>
+      His spiritual signature or ankita was
+      "ಕೂಡಲಸಂಗಮದೇವ".
+    </p>
+  </section>
+
+  <!-- 6. Contributions to Society -->
+  <section id="contribution">
+    <h2>6. Contributions to Society</h2>
+
+    <div class="card-container">
+      <div class="card">
+        <h3>Social Equality</h3>
+        <p>Promoted equality and opposed caste discrimination.</p>
+      </div>
+
+      <div class="card">
+        <h3>Women's Participation</h3>
+        <p>Encouraged women to participate in spiritual
+        and intellectual discussions.</p>
+      </div>
+
+      <div class="card">
+        <h3>Kannada Literature</h3>
+        <p>Made spiritual ideas accessible through
+        simple Kannada Vachanas.</p>
+      </div>
+
+      <div class="card">
+        <h3>Social Reform</h3>
+        <p>Inspired people to build a society based on
+        dignity, justice and compassion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Section -->
+  <section id="gallery">
+    <h2>7. Monuments &amp; Photo Gallery</h2>
+    <p>Click any photograph to view it larger.</p>
+
+    <div class="gallery-grid">
+      <figure class="gallery-item" onclick="openLightbox(this.querySelector('img'))">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Statue_Basaveshwara_in_Pune.jpg"
+          alt="Statue of Basaveshwara in Pune"
+          onerror="handleImgError(this, 'Basaveshwara Statue, Pune')"
+        >
+        <figcaption>Basaveshwara Statue, Pune</figcaption>
+      </figure>
+
+      <figure class="gallery-item" onclick="openLightbox(this.querySelector('img'))">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Basava_Gaint_Statue_108_feet%2C_Basava_Kalyana.JPG"
+          alt="108-feet Basava Statue in Basavakalyan"
+          onerror="handleImgError(this, '108-ft Statue, Basavakalyan')"
+        >
+        <figcaption>108-ft Basava Statue, Basavakalyan</figcaption>
+      </figure>
+
+      <figure class="gallery-item" onclick="openLightbox(this.querySelector('img'))">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/7/79/Kudalasangama_temple.jpg"
+          alt="Kudalasangama Temple, Karnataka"
+          onerror="handleImgError(this, 'Kudalasangama Temple')"
+        >
+        <figcaption>Kudalasangama Temple, Karnataka</figcaption>
+      </figure>
+
+      <figure class="gallery-item" onclick="openLightbox(this.querySelector('img'))">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/5/52/Basaveshwara_statue_in_Lambeth_%2823144961446%29.jpg"
+          alt="Basaveshwara Statue at Albert Embankment, Lambeth, London"
+          onerror="handleImgError(this, 'Basaveshwara Statue, London')"
+        >
+        <figcaption>Basaveshwara Statue, Lambeth, London</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 8. Kannada Biography -->
+  <section id="kannada" class="kannada">
+    <h2>8. ಬಸವಣ್ಣನವರ ಜೀವನ ಚರಿತ್ರೆ</h2>
+
+    <p>
+      ಬಸವಣ್ಣನವರು ಹನ್ನೆರಡನೆಯ ಶತಮಾನದ ಮಹಾನ್ ಸಮಾಜ ಸುಧಾರಕರು,
+      ತತ್ವಜ್ಞಾನಿಗಳು, ವಚನಕಾರರು ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಗುರುಗಳಾಗಿದ್ದರು.
+      ಇವರು ಕರ್ನಾಟಕದ ವಿಜಯಪುರ ಜಿಲ್ಲೆಯ ಬಸವನ ಬಾಗೇವಾಡಿಯಲ್ಲಿ
+      ಜನಿಸಿದರು ಎಂದು ಪರಂಪರೆಯಿಂದ ತಿಳಿದುಬರುತ್ತದೆ.
+    </p>
+
+    <p>
+      ಬಸವಣ್ಣನವರು ಸಮಾಜದಲ್ಲಿದ್ದ ಜಾತಿಭೇದ, ಅಸ್ಪೃಶ್ಯತೆ,
+      ಮೂಢನಂಬಿಕೆ ಮತ್ತು ಅಸಮಾನತೆಯನ್ನು ವಿರೋಧಿಸಿದರು.
+      ಎಲ್ಲರೂ ಸಮಾನರು ಎಂಬ ಸಂದೇಶವನ್ನು ಸಾರಿದರು.
+    </p>
+
+    <p>
+      ಕಾಯಕವೇ ಕೈಲಾಸ ಮತ್ತು ದಾಸೋಹ ಎಂಬ ತತ್ವಗಳನ್ನು
+      ಜನರಿಗೆ ತಿಳಿಸಿದರು. ಪ್ರತಿಯೊಬ್ಬರೂ ಪ್ರಾಮಾಣಿಕವಾಗಿ
+      ದುಡಿದು, ತಮ್ಮ ಸಂಪಾದನೆಯಿಂದ ಇತರರಿಗೂ ಸಹಾಯ ಮಾಡಬೇಕು
+      ಎಂದು ಬೋಧಿಸಿದರು.
+    </p>
+
+    <p>
+      ಬಸವಣ್ಣನವರ ವಚನಗಳು ಕನ್ನಡ ಸಾಹಿತ್ಯಕ್ಕೆ ಅಮೂಲ್ಯ ಕೊಡುಗೆ.
+      ಅವರ ವಿಚಾರಗಳು ಇಂದಿಗೂ ಸಮಾಜಕ್ಕೆ ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತವೆ.
+    </p>
+  </section>
+
+  <!-- 9. Legacy -->
+  <section id="legacy">
+    <h2>9. Legacy of Basavanna</h2>
+
+    <div class="split-grid">
+      <div>
+        <p>
+          Basavanna's ideas continue to inspire people
+          across Karnataka and India. His teachings of
+          equality, dignity of labour, compassion and
+          social responsibility remain relevant today.
+        </p>
+
+        <p>
+          He is respectfully remembered as Vishwa Guru
+          Basavanna and Jagajyoti Basaveshwara.
+        </p>
+
+        <div class="quote">
+          "Work is Worship"
+          <br>
+          "Equality is the foundation of humanity"
+        </div>
+      </div>
+
+      <figure class="feature-photo">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/5/52/Basaveshwara_statue_in_Lambeth_%2823144961446%29.jpg"
+          alt="Basaveshwara Statue on the banks of the Thames, London"
+          onclick="openLightbox(this)"
+          onerror="handleImgError(this, 'Basaveshwara Statue, London')"
+        >
+        <figcaption>Global Recognition: Statue of Basaveshwara in Lambeth, London</figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-content">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+</div>
+
+<footer>
+  <h2>ಜಗಜ್ಯೋತಿ ಬಸವಣ್ಣ</h2>
+  <p>Vishwa Guru Basavanna</p>
+  <p>ಸತ್ಯ • ಸಮಾನತೆ • ಕಾಯಕ • ದಾಸೋಹ</p>
+  <p>Created as an educational website</p>
+  <p>© 2026 | Basavanna Knowledge Website</p>
+</footer>
+
+<script>
+  console.log("Welcome to Vishwa Guru Basavanna Website!");
+
+  // Fallback SVG placeholder if an external photo fails to load offline
+  function handleImgError(img, label) {
+    img.onerror = null;
+    const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+        <rect width="600" height="400" fill="#431407"/>
+        <circle cx="300" cy="155" r="55" fill="#d97706" opacity="0.85"/>
+        <path d="M210 300 C210 240, 390 240, 390 300 Z" fill="#d97706" opacity="0.85"/>
+        <text x="300" y="355" text-anchor="middle" fill="#fde68a" font-family="sans-serif" font-size="22">${label}</text>
+      </svg>`;
+    img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
+  // Lightbox viewer for gallery and section photos
+  function openLightbox(imgEl) {
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbCap = document.getElementById("lightbox-caption");
+
+    lbImg.src = imgEl.src;
+    lbImg.alt = imgEl.alt;
+    lbCap.textContent = imgEl.alt;
+    lightbox.classList.add("open");
+  }
+
+  function closeLightbox(event) {
+    if (!event || event.target.id === "lightbox" || event.target.classList.contains("lightbox-close")) {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+  }
+</script>
+
+</body>
+</html>
